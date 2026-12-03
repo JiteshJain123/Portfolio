@@ -3,6 +3,7 @@ import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { ArrowUpRight } from "lucide-react";
 import { projects, projectFilters } from "../data/projects";
 import ProjectModal from "./ProjectModal";
+import SectionHeading from "./SectionHeading";
 
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -22,19 +23,14 @@ const Projects = () => {
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Heading */}
-        <div data-reveal className="text-center mb-14">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Featured <span className="animated-gradient-text">Projects</span>
-          </h2>
-          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Production-grade applications spanning AI platforms, full-stack systems, and polished UIs
-          </p>
-          <p className="text-sm text-gray-500 mt-2">
-            Click any project for the full case study — architecture, the hardest bug, and what I'd change.
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto mt-5 rounded-full bar-glow"></div>
-        </div>
+        <SectionHeading
+          index="04"
+          eyebrow="Portfolio"
+          title="Featured"
+          highlight="Projects"
+          subtitle="Production-grade applications spanning AI platforms, full-stack systems and systems research. Click any project for the full case study — architecture, the hardest bug and what I'd change."
+          accent="blue"
+        />
 
         {/* Filter Buttons */}
         <div data-reveal className="flex flex-wrap justify-center gap-3 mb-12">
@@ -88,7 +84,12 @@ const Projects = () => {
 
               {/* Card body */}
               <div className="p-5 flex flex-col flex-1">
-                <h3 className="text-lg font-bold text-white mb-2 leading-snug">{project.title}</h3>
+                <div className="flex items-start gap-3 mb-2">
+                  <span className={`font-mono text-sm font-black leading-none text-transparent bg-clip-text bg-gradient-to-r ${project.accent} mt-1`}>
+                    {project.num}
+                  </span>
+                  <h3 className="text-lg font-bold text-white leading-snug">{project.title}</h3>
+                </div>
                 <p className="text-sm text-gray-400 leading-relaxed mb-4 flex-1">{project.description}</p>
 
                 {/* Tech tags */}

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, MapPin, Download } from "lucide-react";
 
 const roles = [
-  "Full Stack Software Engineer",
-  "AI App Builder",
-  "Next.js Enthusiast",
+  "Full Stack Developer",
+  "AI Application Builder",
+  "Next.js & Node.js Engineer",
   "Cloud & DevOps Practitioner",
 ];
 
@@ -99,10 +99,10 @@ const Home = () => {
 
           {/* Description */}
           <p className="text-gray-300 text-lg leading-relaxed max-w-lg">
-            Building{" "}
+            Final-year B.Tech student building{" "}
             <span className="text-white font-semibold">AI-powered, scalable web applications</span>{" "}
-            with Next.js, React, Node.js and PostgreSQL — plus event-driven
-            microservices and cloud deployment on AWS. Semi-Finalist at{" "}
+            with Next.js, React, Node.js and PostgreSQL — designing REST APIs,
+            integrating LLMs &amp; RAG, and deploying on AWS/Azure. Semi-Finalist at{" "}
             <span className="text-amber-400 font-semibold">Smart India Hackathon 2025</span>.
           </p>
 
@@ -110,16 +110,24 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={() => scrollToSection("projects")}
-              className="group bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-105"
+              className="group bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-7 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-105"
             >
               View My Work
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </button>
+            <a
+              href="/Jitesh_Jain_Resume.pdf"
+              download
+              className="group bg-slate-800/70 border border-slate-600 text-white px-7 py-4 rounded-xl font-semibold hover:border-cyan-500/60 hover:text-cyan-300 hover:bg-cyan-500/5 transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              <Download size={18} className="group-hover:translate-y-0.5 transition-transform" />
+              Résumé
+            </a>
             <button
               onClick={() => scrollToSection("contact")}
-              className="group border border-slate-600 text-gray-300 px-8 py-4 rounded-xl font-semibold hover:border-purple-500 hover:text-purple-400 hover:bg-purple-500/5 transition-all duration-300 flex items-center justify-center gap-2"
+              className="group border border-slate-600 text-gray-300 px-7 py-4 rounded-xl font-semibold hover:border-purple-500 hover:text-purple-400 hover:bg-purple-500/5 transition-all duration-300 flex items-center justify-center gap-2"
             >
-              Contact Me
+              Contact
               <Mail size={18} />
             </button>
           </div>
@@ -154,6 +162,7 @@ const Home = () => {
                 { val: "5+", label: "Projects", color: "text-blue-400" },
                 { val: "1", label: "Internship", color: "text-purple-400" },
                 { val: "2", label: "Awards", color: "text-amber-400" },
+                { val: "1", label: "Research", color: "text-cyan-400" },
               ].map((s, i, arr) => (
                 <React.Fragment key={i}>
                   <div className="text-center">

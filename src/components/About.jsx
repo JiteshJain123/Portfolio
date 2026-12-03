@@ -1,42 +1,41 @@
 import React from "react";
 import { GraduationCap, MapPin, Calendar, Zap, Target, BookOpen, Globe } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const stats = [
-  { val: "3+", label: "Years of Learning", color: "text-blue-400", glow: "hover:border-blue-500/50 hover:shadow-blue-500/10" },
-  { val: "12+", label: "Projects Built", color: "text-purple-400", glow: "hover:border-purple-500/50 hover:shadow-purple-500/10" },
+  { val: "5+", label: "Projects Built", color: "text-blue-400", glow: "hover:border-blue-500/50 hover:shadow-blue-500/10" },
+  { val: "1",  label: "Dev Internship", color: "text-purple-400", glow: "hover:border-purple-500/50 hover:shadow-purple-500/10" },
   { val: "2",  label: "National Awards", color: "text-amber-400", glow: "hover:border-amber-500/50 hover:shadow-amber-500/10" },
-  { val: "1",  label: "Internship", color: "text-cyan-400", glow: "hover:border-cyan-500/50 hover:shadow-cyan-500/10" },
+  { val: "98%", label: "Research Accuracy", color: "text-cyan-400", glow: "hover:border-cyan-500/50 hover:shadow-cyan-500/10" },
 ];
 
 const highlights = [
   { icon: <Zap size={16} />, label: "AI-Powered Apps", color: "text-blue-400", bg: "bg-blue-500/10 border-blue-500/25" },
-  { icon: <Target size={16} />, label: "Production-Grade Code", color: "text-purple-400", bg: "bg-purple-500/10 border-purple-500/25" },
-  { icon: <BookOpen size={16} />, label: "DSA & System Design", color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/25" },
-  { icon: <Globe size={16} />, label: "Open to Global Roles", color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/25" },
+  { icon: <Target size={16} />, label: "Scalable REST APIs", color: "text-purple-400", bg: "bg-purple-500/10 border-purple-500/25" },
+  { icon: <BookOpen size={16} />, label: "DSA, OOP & DBMS", color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/25" },
+  { icon: <Globe size={16} />, label: "Open to Opportunities", color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/25" },
 ];
 
 const currentFocus = [
-  "Building production-grade full-stack applications with AI integration",
-  "Integrating Generative AI (LLMs, RAG) into real-world products",
-  "Event-driven microservices & scalable backend architecture",
-  "Cloud deployment & CI/CD with Docker, AWS and Terraform",
+  "Building scalable full-stack applications with Next.js, Node.js & PostgreSQL",
+  "Integrating Generative AI — LLMs, RAG, embeddings & vector search — into real products",
+  "Designing REST APIs with authentication, validation & centralized error handling",
+  "Cloud deployment, CI/CD & automated testing across AWS and Azure",
 ];
 
 const About = () => {
   return (
-    <section id="about" className="py-20 px-4 bg-slate-800/40">
+    <section id="about" className="py-24 px-4 bg-slate-800/40">
       <div className="max-w-6xl mx-auto">
 
-        {/* Heading */}
-        <div data-reveal className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            About <span className="agt agt-cyan">Me</span>
-          </h2>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto">
-            A driven developer who loves shipping intelligent, real-world products
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-5 rounded-full bar-glow" />
-        </div>
+        <SectionHeading
+          index="01"
+          eyebrow="Introduction"
+          title="About"
+          highlight="Me"
+          subtitle="A final-year B.Tech student who loves shipping intelligent, production-grade, real-world products."
+          accent="cyan"
+        />
 
         <div data-reveal className="grid lg:grid-cols-2 gap-10 items-start">
 
@@ -44,20 +43,19 @@ const About = () => {
           <div className="space-y-7">
             <div className="space-y-4">
               <h3 className="text-3xl font-bold text-white leading-snug">
-                Software Engineer &amp;{" "}
-                <span className="agt agt-cyan">Creative Thinker</span>
+                Full-Stack Developer &amp;{" "}
+                <span className="agt agt-cyan">AI Builder</span>
               </h3>
               <p className="text-gray-300 text-base leading-relaxed">
-                I'm a passionate Full Stack Software Engineer specializing in building scalable web
-                applications with a focus on AI-powered features. Currently a final-year B.Tech
-                student at ABV-IIITM Gwalior, I work across React/Next.js, Node.js/Express and
-                FastAPI, PostgreSQL/MongoDB, and Docker/AWS to build sleek frontends and robust,
-                event-driven backends.
+                I'm a final-year B.Tech student at ABV-IIITM Gwalior with hands-on experience in
+                full-stack development using C++, Python, JavaScript, TypeScript, React, Node.js
+                and PostgreSQL. I build scalable applications, design REST APIs, manage databases,
+                and integrate AI-powered solutions into real products.
               </p>
               <p className="text-gray-400 text-base leading-relaxed">
-                My goal is to blend design and logic to create intelligent, user-centric
-                digital experiences that not only look great but also solve complex,
-                real-world problems.
+                With a strong foundation in Data Structures &amp; Algorithms, OOP and
+                problem-solving, my goal is to blend clean engineering with thoughtful design to
+                build intelligent, user-centric systems that solve complex, real-world problems.
               </p>
             </div>
 
@@ -106,12 +104,19 @@ const About = () => {
                     B.Tech — Electrical and Electronics Engineering
                   </h5>
                   <span className="flex-shrink-0 px-2.5 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs font-bold">
-                    7.5 CGPA
+                    2027
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400 mb-3">
                   <span className="flex items-center gap-1"><MapPin size={11} /> ABV-IIITM Gwalior</span>
-                  <span className="flex items-center gap-1"><Calendar size={11} /> 2023 – 2027</span>
+                  <span className="flex items-center gap-1"><Calendar size={11} /> Aug 2023 – Jul 2027</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {["DSA", "DBMS", "OOPS", "Computer Networks", "Operating Systems", "Software Engineering", "Machine Learning"].map((c) => (
+                    <span key={c} className="px-2 py-0.5 bg-slate-700/60 border border-slate-600 text-gray-400 text-[11px] rounded-md">
+                      {c}
+                    </span>
+                  ))}
                 </div>
               </div>
 

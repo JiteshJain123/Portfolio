@@ -1,5 +1,27 @@
 import React from 'react';
-import { Briefcase, Users, Megaphone, CheckCircle2 } from 'lucide-react';
+import { Briefcase, Users, Megaphone, Palette, CheckCircle2, Activity, FlaskConical } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+
+const research = {
+  title: "ECG-Based Cardiovascular Classification",
+  org: "Independent Research",
+  subtitle: "Multi-Branch CNN · MIT-BIH Arrhythmia Dataset",
+  duration: "Apr 2026 – May 2026",
+  details: [
+    "Developed a Multi-Branch CNN (MB-CNN) for ECG classification on the MIT-BIH Arrhythmia dataset to detect cardiovascular abnormalities.",
+    "Enabled multi-scale feature extraction to improve detection of diverse cardiovascular abnormalities and ECG patterns.",
+    "Built a Python signal-processing pipeline using WFDB, Z-score normalization and Pan–Tompkins R-peak detection.",
+    "Implemented heartbeat segmentation and STFT-based time-frequency spectrograms for feature extraction.",
+    "Achieved 98.31% test accuracy and a 0.98 weighted F1-score, outperforming 1D-CNN and 2D-CNN baselines.",
+    "Compared 1D-CNN, 2D-CNN and MB-CNN using precision, recall, F1-score and confusion-matrix analysis.",
+  ],
+  metrics: [
+    { value: "98.31%", label: "Test accuracy" },
+    { value: "0.98", label: "Weighted F1" },
+    { value: "MB-CNN", label: "Architecture" },
+  ],
+  tags: ["Python", "PyTorch", "WFDB", "Pan–Tompkins", "STFT", "CNN", "Signal Processing"],
+};
 
 const internship = {
   title: "Full Stack Developer Intern",
@@ -8,14 +30,14 @@ const internship = {
   duration: "Aug 2025 – Nov 2025",
   color: "from-blue-500 to-cyan-500",
   details: [
-    "Architected reusable, composable React.js component libraries enforcing atomic design principles and strict separation of presentation and logic layers.",
-    "Applied memoization, code splitting, and lazy loading with dynamic imports to reduce bundle size and eliminate redundant re-render cycles.",
-    "Built responsive, mobile-first layouts with Tailwind CSS and WCAG-aligned accessible components ensuring consistent UX across all screen sizes.",
-    "Designed scalable RESTful API endpoints in Node.js / Express.js with middleware pipelines covering auth guards, input sanitization, and structured error handling.",
-    "Managed client and server state with Redux Toolkit and React Query — implementing optimistic updates, cache invalidation, and background refetching.",
-    "Diagnosed and resolved critical production defects by tracing full request-response lifecycles across frontend, middleware, and database layers.",
+    "Built end-to-end features using Node.js/Express, React, and relational database models, deployed on AWS/Azure.",
+    "Designed REST APIs with JWT authentication, schema-based validation, centralized error handling, and clean separation of UI and logic.",
+    "Optimized React performance using memoization, code splitting, and lazy loading to improve rendering efficiency.",
+    "Implemented client-side caching, optimistic updates, and background refetching for responsive, real-time UI updates.",
+    "Identified and fixed bugs across UI, API, and database layers, delivering reliable production fixes with regression testing.",
+    "Developed 15+ automated API/UI tests to validate core features, edge cases, and failure scenarios and prevent regressions.",
   ],
-  tags: ["React.js", "Node.js", "Redux Toolkit", "Express.js", "Tailwind CSS", "REST API"],
+  tags: ["Node.js", "Express", "React", "REST APIs", "JWT", "AWS / Azure", "Testing"],
 };
 
 const otherRoles = [
@@ -51,38 +73,35 @@ const otherRoles = [
     ],
   },
   {
-    title: "Volunteer & Management",
-    company: "Social Drives",
-    sub: "Community Initiative",
-    icon: <Users size={20} />,
-    duration: "2022 – Present",
-    badge: "Community",
+    title: "Design Team Lead",
+    company: "Infotsav",
+    sub: "Annual Tech Festival",
+    icon: <Palette size={20} />,
+    duration: "2024 – 2025",
+    badge: "Leadership",
     badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/30",
     color: "from-purple-500 to-pink-500",
     dotColor: "bg-purple-500",
     details: [
-      "Organized cloth donation drives and social initiatives with NGOs.",
-      "Collaborated with student bodies to ensure smooth logistics and coordination.",
+      "Led a 12-member design team and data-driven festival campaigns.",
+      "Increased event attendance by 18% through coordinated creative planning and targeted outreach.",
     ],
   },
 ];
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-20 px-4 bg-slate-900/40">
+    <section id="experience" className="py-24 px-4 bg-slate-900/40">
       <div className="max-w-5xl mx-auto">
 
-        {/* Heading */}
-        <div data-reveal className="text-center mb-14">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Experience &{" "}
-            <span className="agt agt-blue">Contributions</span>
-          </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-            A journey of learning, building, and giving back to the community
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-5 rounded-full bar-glow" />
-        </div>
+        <SectionHeading
+          index="02"
+          eyebrow="Journey"
+          title="Experience &"
+          highlight="Research"
+          subtitle="Professional engineering experience and deep-learning research, alongside leadership roles across campus clubs and events."
+          accent="blue"
+        />
 
         {/* ── Featured: Professional Internship ── */}
         <div data-reveal className="mb-8">
@@ -130,6 +149,70 @@ const Experience = () => {
               <div className="flex flex-wrap gap-2">
                 {internship.tags.map((tag, i) => (
                   <span key={i} className="px-3 py-1 bg-blue-500/10 border border-blue-500/25 text-blue-300 rounded-full text-xs font-medium">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Featured: Research Experience ── */}
+        <div data-reveal className="mb-8">
+          <div className="gradient-border relative bg-gradient-to-br from-cyan-900/30 via-slate-800/80 to-sky-900/20 border border-cyan-500/30 rounded-3xl p-8 overflow-hidden group hover:border-cyan-400/50 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/10">
+            {/* Background glow */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
+            {/* Top shimmer */}
+            <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-cyan-500/60 to-transparent" />
+
+            <div className="relative z-10">
+              {/* Header row */}
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 shadow-lg shadow-cyan-500/30">
+                    <Activity size={24} className="text-white" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 rounded-full text-xs font-bold tracking-wide">
+                        <FlaskConical size={11} /> RESEARCH
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-black text-white">{research.title}</h3>
+                    <p className="text-sm text-cyan-300 font-semibold">
+                      {research.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <span className="px-4 py-2 bg-slate-700/70 border border-slate-600 text-gray-300 rounded-xl text-sm font-medium">
+                  {research.duration}
+                </span>
+              </div>
+
+              {/* Metrics */}
+              <div className="grid grid-cols-3 gap-3 mb-6 stagger">
+                {research.metrics.map((m) => (
+                  <div key={m.label} className="rounded-2xl border border-slate-700/70 bg-slate-800/50 p-4 text-center transition-colors hover:border-cyan-500/40">
+                    <div className="agt agt-cyan text-2xl font-black">{m.value}</div>
+                    <div className="mt-1 text-xs text-slate-400">{m.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Bullet points */}
+              <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 mb-6">
+                {research.details.map((point, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-gray-300 leading-relaxed">
+                    <CheckCircle2 size={15} className="text-cyan-400 flex-shrink-0 mt-0.5" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Tech tags */}
+              <div className="flex flex-wrap gap-2">
+                {research.tags.map((tag, i) => (
+                  <span key={i} className="px-3 py-1 bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 rounded-full text-xs font-medium">
                     {tag}
                   </span>
                 ))}

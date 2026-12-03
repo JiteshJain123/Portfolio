@@ -212,6 +212,92 @@ body {
   animation: spin-slow 12s linear infinite;
 }
 
+/* ── Animated gradient border (for featured cards) ── */
+@keyframes border-spin {
+  to { transform: rotate(360deg); }
+}
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle, 0deg), transparent 40%, rgba(129, 140, 248, 0.9), rgba(34, 211, 238, 0.9), transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: hue-rotate 8s linear infinite;
+}
+.gradient-border:hover::before { opacity: 1; }
+@keyframes hue-rotate {
+  to { filter: hue-rotate(360deg); }
+}
+
+/* ── Marquee for skill ticker ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ── Shimmer skeleton / section number glow ── */
+@keyframes text-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, rgba(148,163,184,0.25) 0%, rgba(226,232,240,0.9) 50%, rgba(148,163,184,0.25) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 5s linear infinite;
+}
+
+/* ── Staggered reveal children ── */
+[data-reveal] .stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-reveal].revealed .stagger > * {
+  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-reveal].revealed .stagger > *:nth-child(1) { animation-delay: 0.05s; }
+[data-reveal].revealed .stagger > *:nth-child(2) { animation-delay: 0.12s; }
+[data-reveal].revealed .stagger > *:nth-child(3) { animation-delay: 0.19s; }
+[data-reveal].revealed .stagger > *:nth-child(4) { animation-delay: 0.26s; }
+[data-reveal].revealed .stagger > *:nth-child(5) { animation-delay: 0.33s; }
+[data-reveal].revealed .stagger > *:nth-child(6) { animation-delay: 0.40s; }
+
+/* ── Tilt / lift helper ── */
+.lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.lift:hover {
+  transform: translateY(-6px);
+}
+
+/* ── Subtle grid backdrop ── */
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   *,

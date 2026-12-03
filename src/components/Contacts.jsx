@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Send, Mail, Phone, MapPin, Github, Linkedin, MessageCircle, Clock } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import SectionHeading from './SectionHeading';
 
 const Contacts = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -36,9 +37,9 @@ const Contacts = () => {
   };
 
   const contactInfo = [
-    { icon: <Mail size={20} />, title: 'Email', value: 'jainjitesh2004@gmail.com', link: 'mailto:jainjitesh2004@gmail.com', color: 'text-blue-400', bg: 'bg-blue-500/10 border-blue-500/20', hoverBorder: 'hover:border-blue-500/50' },
+    { icon: <Mail size={20} />, title: 'Email', value: 'jiteshjain022@gmail.com', link: 'mailto:jiteshjain022@gmail.com', color: 'text-blue-400', bg: 'bg-blue-500/10 border-blue-500/20', hoverBorder: 'hover:border-blue-500/50' },
     { icon: <Phone size={20} />, title: 'Phone', value: '+91 9784874231', link: 'tel:+919784874231', color: 'text-green-400', bg: 'bg-green-500/10 border-green-500/20', hoverBorder: 'hover:border-green-500/50' },
-    { icon: <MapPin size={20} />, title: 'Location', value: 'Rajasthan, India', link: '#', color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20', hoverBorder: 'hover:border-purple-500/50' },
+    { icon: <MapPin size={20} />, title: 'Location', value: 'Gwalior / Rajasthan, India', link: '#', color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20', hoverBorder: 'hover:border-purple-500/50' },
   ];
 
   const socials = [
@@ -47,20 +48,17 @@ const Contacts = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 px-4 bg-slate-900/40">
+    <section id="contact" className="py-24 px-4 bg-slate-900/40">
       <div className="max-w-6xl mx-auto">
 
-        {/* Heading */}
-        <div data-reveal className="text-center mb-14">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Let's{' '}
-            <span className="agt agt-pink">Connect</span>
-          </h2>
-          <p className="text-lg text-gray-400 max-w-xl mx-auto">
-            Have a project in mind or just want to say hi? My inbox is always open.
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto mt-5 rounded-full bar-glow" />
-        </div>
+        <SectionHeading
+          index="06"
+          eyebrow="Get in Touch"
+          title="Let's"
+          highlight="Connect"
+          subtitle="Actively seeking full-time roles and internships. Have an opportunity or just want to say hi? My inbox is always open."
+          accent="pink"
+        />
 
         <div data-reveal className="grid lg:grid-cols-2 gap-10">
 

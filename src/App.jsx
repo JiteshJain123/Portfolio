@@ -7,7 +7,6 @@ import Contacts from "./components/Contacts";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Achievements from "./components/Achievements";
-import Blog from "./components/Blog";
 import CommandPalette from "./components/CommandPalette";
 import AnimatedBackground from "./components/AnimatedBackground";
 import ScrollProgress from "./components/ScrollProgress";
@@ -42,7 +41,6 @@ function App() {
         <Skills />
         <Projects />
         <Achievements />
-        <Blog />
         <Contacts />
 
         {/* Global overlays */}

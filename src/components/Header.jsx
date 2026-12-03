@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, Search, Command } from "lucide-react";
+import { Menu, X, Search, Command, Download } from "lucide-react";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 import { useUI } from "../context/UIContext";
 
@@ -10,7 +10,6 @@ const navItems = [
   { name: "Skills", id: "skills" },
   { name: "Projects", id: "projects" },
   { name: "Achievements", id: "achievements" },
-  { name: "Writing", id: "writing" },
   { name: "Contact", id: "contact" },
 ];
 
@@ -85,6 +84,14 @@ const Header = () => {
                 <Command size={9} />K
               </kbd>
             </button>
+            <a
+              href="/Jitesh_Jain_Resume.pdf"
+              download
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-blue-500 to-cyan-500 hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105 transition-all duration-200"
+            >
+              <Download size={14} />
+              <span className="text-xs">Résumé</span>
+            </a>
           </div>
 
           {/* Mobile buttons */}

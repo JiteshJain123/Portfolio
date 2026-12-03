@@ -1,10 +1,71 @@
 // Central source of truth for the Projects section and the case-study modal.
 // Each project carries a `caseStudy` block so the modal can tell the full story:
 // the problem, the architecture, the hardest bug, and what I'd do differently.
+// Order here is the display order; the `num` is the badge shown on each card.
 
 export const projects = [
   {
+    id: "mandimitra-ai",
+    num: "01",
+    title: "MandiMitra AI – Voice-First Mandi Assistant",
+    tagline: "Record a mandi sale by speaking — in Hindi, Hinglish or English.",
+    description:
+      "A multilingual, voice-first transaction assistant for agricultural mandi traders. Speak a sale aloud and Gnani Prisma STT transcribes it, a sale extractor parses quantity, rate and party, decimal.js computes paise-accurate totals, and the user confirms before it's saved — with CSV/PDF exports, analytics, and JWT-secured APIs.",
+    image:
+      "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=1200&auto=format&fit=crop&q=70",
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Gnani STT/TTS",
+      "Zod",
+      "decimal.js",
+    ],
+    category: "AI",
+    demoLink: "https://mandi-mitra-ai-rho.vercel.app/",
+    githubLink: "https://github.com/JiteshJain123/MandiMitra-AI",
+    featured: true,
+    accent: "from-amber-500 to-orange-500",
+    caseStudy: {
+      metrics: [
+        { value: "3", label: "Languages supported" },
+        { value: "Paise", label: "Decimal accuracy" },
+        { value: "Voice", label: "First-class input" },
+      ],
+      problem:
+        "Mandi traders close dozens of sales a day, often with hands full and no time to type into a form. Existing apps assume a keyboard and English. I wanted a tool where a trader simply speaks the sale in their own language — Hindi, Hinglish or English — and gets a precise, confirmed record, with money maths that never drifts by a paisa.",
+      architecture: [
+        { label: "React 19 UI", sub: "Vite · voice capture + confirm step", color: "from-amber-500 to-orange-500" },
+        { label: "Gnani Prisma STT", sub: "multilingual speech → text", color: "from-blue-500 to-cyan-500" },
+        { label: "Sale Extractor", sub: "qty · rate · party parsing + Zod", color: "from-violet-500 to-fuchsia-500" },
+        { label: "decimal.js Engine", sub: "paise-accurate totals", color: "from-emerald-500 to-teal-500" },
+        { label: "Express 5 + MongoDB", sub: "JWT APIs · validation · rate limit", color: "from-sky-500 to-indigo-500" },
+        { label: "Gnani Timbre TTS", sub: "spoken confirmation back", color: "from-rose-500 to-pink-500" },
+      ],
+      features: [
+        "Voice-first workflow: speak a sale in Hindi, Hinglish or English via Gnani Prisma STT",
+        "Precise sale extraction with Zod-validated structured output and a user confirmation step",
+        "decimal.js calculations for paise-level accuracy — no floating-point money errors",
+        "Duplicate-sale prevention so a repeated utterance never double-books a transaction",
+        "Transaction tracking with CSV/PDF exports, analytics, and JWT-authenticated APIs with rate limiting",
+      ],
+      hardestBug: {
+        title: "Floating-point money and duplicate transactions under voice retries",
+        body: "Early totals drifted by fractions of a rupee because JavaScript numbers can't represent decimal money exactly, and a trader repeating a sale (or a flaky STT retry) occasionally booked the same transaction twice. I moved every monetary calculation onto decimal.js so arithmetic stays exact to the paise, and added a duplicate-prevention guard keyed on the parsed sale plus a short time window, so a repeated utterance resolves to the same confirmed record instead of a second one.",
+      },
+      learnings: [
+        "Add offline-first queueing so sales recorded with poor mandi connectivity sync when the network returns.",
+        "Expand the sale grammar with a small fine-tuned parser for regional crop names and units.",
+        "Layer per-trader analytics dashboards with trend detection on top of the exported data.",
+      ],
+    },
+  },
+  {
     id: "contextos-ai",
+    num: "02",
     title: "ContextOS AI – AI Project Workspace",
     tagline: "A project manager whose AI actually understands your project.",
     description:
@@ -61,65 +122,67 @@ export const projects = [
     },
   },
   {
-    id: "smartio",
-    title: "SmartIO – AI Personal Finance Tracker",
-    tagline: "An event-driven finance tracker with a data-aware AI advisor.",
+    id: "ashvini",
+    num: "03",
+    title: "Ashvini – Satellite Awareness & Collision Monitoring",
+    tagline: "A deep dive into orbital collision-risk and space-weather monitoring.",
     description:
-      "Full-stack AI-powered finance tracker with JWT auth, budgets, and 6 analytics endpoints built on PostgreSQL window functions & CTEs, plus a Google Gemini advisor for personalized insights, transaction auto-categorization, and a data-aware AI chat — re-architected into an event-driven Celery + Redis system and shipped to AWS ECS Fargate via GitHub Actions & Terraform.",
+      "An in-depth study and documentation of an MIT-licensed satellite situational-awareness platform: satellite data ingestion, SGP4 propagation, collision-risk analysis, manoeuvre detection and NOAA space-weather monitoring — fronted by a Three.js 3D orbital visualization with Web Workers and SSE live event streaming. Explored, documented and republished as a standalone repository.",
     image:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&auto=format&fit=crop&q=70",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=70",
     technologies: [
-      "React",
-      "FastAPI (Python)",
+      "Python",
+      "FastAPI",
       "PostgreSQL",
-      "Celery",
-      "Redis",
-      "Docker",
-      "GitHub Actions",
-      "Terraform (AWS)",
-      "Gemini AI",
+      "LightGBM",
+      "PyTorch",
+      "ONNX",
+      "TypeScript",
+      "Three.js",
+      "SGP4",
+      "SSE",
     ],
-    category: "AI",
-    demoLink: "https://spend-wise-ten-rosy.vercel.app/",
-    githubLink: "https://github.com/JiteshJain123/SpendWise",
-    featured: true,
-    accent: "from-emerald-500 to-teal-500",
+    category: "Systems",
+    demoLink: "https://ashvini-iota.vercel.app/",
+    githubLink: "https://github.com/JiteshJain123/Ashvini",
+    featured: false,
+    accent: "from-sky-500 to-indigo-500",
     caseStudy: {
       metrics: [
-        { value: "6", label: "Analytics endpoints" },
-        { value: "AWS", label: "ECS Fargate deploy" },
-        { value: "CI/CD", label: "GitHub Actions" },
+        { value: "SGP4", label: "Orbit propagation" },
+        { value: "3D", label: "Three.js visualization" },
+        { value: "ML", label: "Risk + manoeuvre models" },
       ],
       problem:
-        "Personal finance apps show you numbers but rarely tell you what they mean. I wanted a tracker that not only records transactions and budgets but understands them — surfacing personalized insights, auto-categorizing spend, and answering questions about your own data — while running as a resilient, event-driven system.",
+        "Satellite situational awareness is a dense, high-stakes domain — collision risk, orbital manoeuvres and space weather all feed into whether a satellite stays safe. I took an MIT-licensed codebase and set out to genuinely understand it end to end: how data is ingested, how risk is computed, and how it all reaches an operator, then documented and republished it as a clean standalone repository.",
       architecture: [
-        { label: "React UI", sub: "budgets · analytics dashboards", color: "from-rose-500 to-pink-500" },
-        { label: "FastAPI", sub: "JWT auth · 6 analytics endpoints", color: "from-emerald-500 to-teal-500" },
-        { label: "PostgreSQL", sub: "window functions + CTEs", color: "from-sky-500 to-indigo-500" },
-        { label: "Celery + Redis", sub: "recurring txns · cached analytics", color: "from-amber-500 to-orange-500" },
-        { label: "Gemini", sub: "advisor · auto-categorization · chat", color: "from-violet-500 to-fuchsia-500" },
-        { label: "AWS ECS Fargate", sub: "Docker · Terraform · GitHub Actions", color: "from-blue-500 to-cyan-500" },
+        { label: "Data Ingestion", sub: "TLE / satellite feeds + SGP4", color: "from-sky-500 to-indigo-500" },
+        { label: "FastAPI + PostgreSQL", sub: "collision-risk + manoeuvre services", color: "from-emerald-500 to-teal-500" },
+        { label: "ML Models", sub: "LightGBM · PyTorch · ONNX export", color: "from-violet-500 to-fuchsia-500" },
+        { label: "NOAA Space Weather", sub: "monitoring + alert workflows", color: "from-amber-500 to-orange-500" },
+        { label: "Three.js Frontend", sub: "3D orbits · Web Workers · SSE stream", color: "from-rose-500 to-pink-500" },
       ],
       features: [
-        "JWT auth, budgets, and 6 analytics endpoints powered by PostgreSQL window functions & CTEs",
-        "Google Gemini advisor for personalized insights and automatic transaction categorization",
-        "Data-aware AI chat that answers questions grounded in your own financial data",
-        "Decoupled Celery worker + Redis broker for scheduled recurring transactions and cached analytics",
-        "Dockerized stack with a GitHub Actions CI pipeline and Terraform IaC deploying to AWS (ECR, RDS, ALB, EventBridge)",
+        "Studied and documented satellite data ingestion and SGP4-based orbit propagation",
+        "Traced collision-risk analysis and manoeuvre-detection pipelines powered by LightGBM/PyTorch (ONNX)",
+        "Reviewed NOAA space-weather monitoring with risk recommendations and alert integrations",
+        "Explored a Three.js 3D orbital visualization using Web Workers and SSE live event streaming",
+        "Republished the MIT-licensed codebase as a clean, well-documented standalone repository",
       ],
       hardestBug: {
-        title: "Recurring transactions firing twice under the Celery/EventBridge schedule",
-        body: "Scheduled recurring transactions occasionally posted twice when a worker retried after a transient failure, corrupting analytics that were then cached in Redis. The root cause was non-idempotent task execution combined with an at-least-once delivery guarantee. I made the recurring-transaction task idempotent with a deterministic key per (schedule, period), added a uniqueness guard at the database layer, and invalidated the cached analytics on write so stale aggregates couldn't linger.",
+        title: "Making sense of a large, unfamiliar research codebase",
+        body: "The hardest part wasn't a single bug but building an accurate mental model of a sprawling system spanning Python ML services and a TypeScript 3D frontend. I worked outside-in: followed one satellite from ingestion through SGP4 propagation, risk scoring and the SSE stream to its dot on the Three.js globe, writing the data flow down at each hop. That trace became the backbone of the documentation and surfaced where the ML inference (exported to ONNX) plugged into the live event stream.",
       },
       learnings: [
-        "Add a proper migration/seed strategy and integration tests around the analytics SQL so window-function changes are verifiable.",
-        "Introduce structured observability (metrics + tracing) across the Celery workers to catch duplicate/lagging tasks earlier.",
-        "Layer per-user rate limiting and a token budget on the Gemini calls to keep AI spend predictable at scale.",
+        "Add a reproducible dev environment (containerized services + seeded data) so the full pipeline runs with one command.",
+        "Benchmark the ONNX inference path against the native PyTorch models to quantify the deployment trade-off.",
+        "Write integration tests around the collision-risk scoring so future changes to the models stay verifiable.",
       ],
     },
   },
   {
     id: "viewvault",
+    num: "04",
     title: "ViewVault – Full-Stack Entertainment Dashboard",
     tagline: "A fast movie-discovery platform with an AI-powered picks page.",
     description:
@@ -136,7 +199,7 @@ export const projects = [
       "Docker",
       "TMDB API",
     ],
-    category: "React",
+    category: "Full-Stack",
     demoLink: "https://view-vault-beige.vercel.app",
     githubLink: "https://github.com/JiteshJain123/ViewVault",
     featured: true,
@@ -175,4 +238,4 @@ export const projects = [
   },
 ];
 
-export const projectFilters = ["All", "AI", "React"];
+export const projectFilters = ["All", "AI", "Full-Stack", "Systems"];

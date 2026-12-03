@@ -7,13 +7,14 @@ import {
   Wrench,
   FolderGit2,
   Trophy,
-  PenLine,
   Mail,
   Github,
   Linkedin,
   CornerDownLeft,
   ArrowUp,
   ArrowDown,
+  FlaskConical,
+  Download,
 } from "lucide-react";
 import { useUI } from "../context/UIContext";
 import { useScrollLock } from "../hooks/useScrollLock";
@@ -34,15 +35,16 @@ const CommandPalette = () => {
     () => [
       { group: "Navigate", icon: Home, label: "Home", hint: "Top of page", run: () => scrollTo("home") },
       { group: "Navigate", icon: User, label: "About", hint: "Who I am", run: () => scrollTo("about") },
-      { group: "Navigate", icon: Briefcase, label: "Experience", hint: "Internship & roles", run: () => scrollTo("experience") },
+      { group: "Navigate", icon: Briefcase, label: "Experience", hint: "Internship & research", run: () => scrollTo("experience") },
+      { group: "Navigate", icon: FlaskConical, label: "Research", hint: "ECG classification", run: () => scrollTo("experience") },
       { group: "Navigate", icon: Wrench, label: "Skills", hint: "Tech stack", run: () => scrollTo("skills") },
       { group: "Navigate", icon: FolderGit2, label: "Projects", hint: "Case studies", run: () => scrollTo("projects") },
-      { group: "Navigate", icon: Trophy, label: "Achievements", hint: "Awards", run: () => scrollTo("achievements") },
-      { group: "Navigate", icon: PenLine, label: "Writing", hint: "Blog posts", run: () => scrollTo("writing") },
+      { group: "Navigate", icon: Trophy, label: "Achievements", hint: "Awards & leadership", run: () => scrollTo("achievements") },
       { group: "Navigate", icon: Mail, label: "Contact", hint: "Get in touch", run: () => scrollTo("contact") },
+      { group: "Links", icon: Download, label: "Download Résumé", hint: "PDF", run: () => window.open("/Jitesh_Jain_Resume.pdf", "_blank") },
       { group: "Links", icon: Github, label: "GitHub", hint: "@JiteshJain123", run: () => window.open("https://github.com/JiteshJain123", "_blank") },
       { group: "Links", icon: Linkedin, label: "LinkedIn", hint: "jitesh-jain22", run: () => window.open("https://linkedin.com/in/jitesh-jain22", "_blank") },
-      { group: "Links", icon: Mail, label: "Email Me", hint: "jainjitesh2004@gmail.com", run: () => window.open("mailto:jainjitesh2004@gmail.com") },
+      { group: "Links", icon: Mail, label: "Email Me", hint: "jiteshjain022@gmail.com", run: () => window.open("mailto:jiteshjain022@gmail.com") },
     ],
     []
   );
